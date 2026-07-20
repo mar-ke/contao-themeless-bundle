@@ -2,46 +2,56 @@
 
 {% use "@Contao/component/_stylesheet.html.twig" %}
 
-{% add "themelessCSS" to stylesheets %}
-	{% with {file: asset('/bundles/markethemeless/css/import.css')} %}
+{% if useCustomImport|default(false) %}
+	{% add "themelessCSS" to stylesheets %}
+		{% with { file: asset('/bundles/markethemeless/css/main-min.css') } %}
+			{{ block('stylesheet_component') }}
+		{% endwith %}
+	{% endadd %}
+{% else %}
+	{% add "themelessCSS" to stylesheets %}
+		{% with { file: asset('/bundles/markethemeless/css/import.css') } %}
+			{{ block('stylesheet_component') }}
+		{% endwith %}
+	{% endadd %}
+{% endif %}
+
+
+{% add "wowCSS" to stylesheets %}
+	{% with {file: asset('/bundles/contaowowjs/animate.min.css')} %}
 		{{ block('stylesheet_component') }}
 	{% endwith %}
 {% endadd %}
 
-{% if loadwowjs is defined and loadwowjs %}
+{% block script %}
 
-	{% add "wowCSS" to stylesheets %}
-		{% with {file: asset('/bundles/contaowowjs/animate.min.css')} %}
-			{{ block('stylesheet_component') }}
-		{% endwith %}
-	{% endadd %}
+	{% if loadwowjs is defined and loadwowjs %}
 
-	{% block script %}
-		{% add "wowJS" to body %}
+	{% add "wowJS" to body %}
 			<script src="{{ asset('/bundles/contaowowjs/wow.min.js') }}"></script>
 			<script>
 				new WOW().init();
 			</script>
 		{% endadd %}
 		
-		{% if cssFiles is defined %}
-		
-			{% for uuid in cssFiles %}
-			
-				{% add to head %}
-					<link rel="stylesheet" href="{{ insert_tag('file::' ~ uuid) }}">
-				{% endadd %}
-			
-			{% endfor %}
-		
-		{% endif %}
-		
-		{% if headTags is defined %}
-			{% add "custom_head" to head %}
-				{{ headTags|raw }}
-			{% endadd %}
-		{% endif %}
-
-	{% endblock %}	
+	{% endif %}
 	
-{% endif %}
+	{% if cssFiles is defined %}
+	
+		{% for uuid in cssFiles %}
+		
+			{% add to head %}
+				<link rel="stylesheet" href="{{ insert_tag('file::' ~ uuid) }}">
+			{% endadd %}
+		
+		{% endfor %}
+	
+	{% endif %}
+	
+	{% if headTags is defined %}
+		{% add "custom_head" to head %}
+			{{ headTags|raw }}
+		{% endadd %}
+	{% endif %}
+
+{% endblock %}	

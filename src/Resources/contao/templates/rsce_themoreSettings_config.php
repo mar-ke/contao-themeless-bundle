@@ -18,6 +18,15 @@ return array(
 			],
 		],
 			
+		'useCustomImport' => [
+			'label' => ['Import.css nicht laden (experte)', 'Ist diese Checkbox gesetzt, werden die CSS-Datei nicht automatisch geladen. Hifreich für Instanzen, die verschieden variable.css-Datei laden müssen.'],
+			'inputType' => 'checkbox',
+			'sql' => [
+				'type' => 'boolean',
+				'default' => false,
+			],
+		],
+			
 		'cssFiles' => [
 			'label' => ['Zusätzliche CSS Dateien', ''],
 			'exclude' => true,
