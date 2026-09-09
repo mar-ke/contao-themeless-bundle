@@ -1,0 +1,44 @@
+{% extends "@Contao/be_main" %}
+
+{% block main_content %}
+
+  <link rel="stylesheet" href="/bundles/markethemeless/css/_backend/template-import-data.css">
+
+  <div class="tl_listing_container">
+    <div class="tl_message">
+      <p class="tl_info">Beta-Phase: Die Funktion ist neu. Probiere sie gern aus und füge Vorlagen in deine ausgewählten Artikel ein.<br>Du hast einen Fehler entdeckt oder eine Idee zur Verbesserung? Schreib mir gern an <a href="mailto:info@mar-ke.de">info@mar-ke.de</a> - Ich freue mich auf dein Feedback!</p>
+    </div>
+
+
+      <div class="import-templates-wrapper">
+          
+          {% for template in importdata %}
+          
+            {% if template.id is defined %}
+          
+                <div class="entry-import">
+
+                    <img src="{{ asset('bundles/markethemeless/importdata/img/' ~ template.id) ~'.jpg' }}" alt="">
+                    <div class="category-wrapper">
+                        {% for category in template.categories %}<span class="category">{{category}}</span>{% endfor %}
+                    </div>
+                    <div class="entry-import-info">
+                        <h3>{{template.name}}</h3>
+                        <div class="btn"><a href="/contao/import-template?id={{articleID}}&importid={{template.id}}&token={{token}}">Importieren</a></div> 
+                    </div>
+                </div>
+            
+            {% else %}  
+            
+              <h2 style="grid-column: 1 / -1;font-size: 2em;margin-block: 20px 10px;">{{template.name}}</h2>
+              
+            {% endif %}
+          
+          {% endfor %}
+          
+      </div>
+      
+      <p class="error">{{error}}</p>
+      
+    </div>
+{% endblock %}

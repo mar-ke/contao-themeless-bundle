@@ -1,0 +1,4 @@
+
+app.controller:
+    resource: ../src/Controller
+    type: attribute

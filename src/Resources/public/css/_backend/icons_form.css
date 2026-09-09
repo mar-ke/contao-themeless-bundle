@@ -6,6 +6,34 @@
   padding: 10px;
 }
 
-span:has(input:checked) {
+#ctrl_rsce_field_icon span:not(legend + span):has(input:checked) {
   outline: 2px solid #0003cc;
+  background-color: #e9e9ff !important;
 }
+
+/* neu */
+
+
+#ctrl_rsce_field_icon span:not(legend + span) {
+  width: max-content;
+  display: inline-block;
+  background-color: #f9f9f9;
+  padding: 5px;
+}
+
+#ctrl_rsce_field_icon span:not(legend + span) input {
+  margin: 0 auto 5px;
+  display: block;
+  width: fit-content;
+}
+
+#ctrl_rsce_field_icon span:not(legend + span) label {
+  display: block;
+}
+
+#ctrl_rsce_field_icon span:not(legend + span) label i {
+
+  font-size:21px;
+}
+
+

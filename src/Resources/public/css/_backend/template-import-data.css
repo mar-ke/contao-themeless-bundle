@@ -1,0 +1,60 @@
+
+.import-templates-wrapper {
+  display:grid;
+  grid-template-columns: calc(100% / 3 - 10px) calc(100% / 3 - 10px) calc(100% / 3 - 10px);
+  gap:15px;
+}
+
+.entry-import {
+  background-color: white;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #eee;
+}
+
+.entry-import-info {
+  padding: 1em;
+}
+
+.entry-import img {
+  max-width: calc(100% - 2em);
+  max-height: 240px;
+  object-fit: contain;
+  object-position: top;
+  padding: 1em 1em 0 1em;
+}
+
+.category-wrapper {
+    padding: .5em 1em 0 1em;
+}
+
+
+.category-wrapper .category {
+  background-color: #eee;
+  padding: .3em;
+  display: inline-block;
+  margin-right: 4px;
+  border-radius: 5px;
+}
+
+.btn a {
+  display: block;
+  background-color: #BB9351;
+  color: white;
+  padding: .5em;
+  text-align: center;
+  width: max-content;
+  max-width: 100%;
+  border-radius: 3px;
+  margin-top: 10px;
+}
+
+#main .content:not(:has(.content-inner)) {
+  background: unset;
+  border: unset;
+}
+
+.tl_listing_container {
+  padding: unset;
+}

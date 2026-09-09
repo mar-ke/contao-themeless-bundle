@@ -1,7 +1,5 @@
 <?php
 
-
-
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 
 if (!class_exists('themoreIconPicker')) {
@@ -10,13 +8,16 @@ if (!class_exists('themoreIconPicker')) {
 		
 	    public static function showIcons(): array {
 			
+			
 			$GLOBALS['TL_JAVASCRIPT'][] = '/bundles/markethemeless/js/be_iconPicker.js';
 			$GLOBALS['TL_CSS'][] = '/bundles/markethemeless/css/_backend/icons_form.css';
+			
+			$GLOBALS['TL_CSS'][] = '/assets/contao-component-fontawesome-free/fontawesomefree/css/all.css';
 				    	
 			$basePath = $_SERVER['DOCUMENT_ROOT'] . '/assets/contao-component-fontawesome-free/fontawesomefree/svgs/';
 			$subDirs = ['regular', 'solid', 'brands'];
 			
-			$svgFiles[''] = "Kein Icon";
+			$svgFiles[''] = "Kein Icon <i class='fa-solid fa-x'></i>";
 			
 			foreach ($subDirs as $dir) {
 			    $svgDir = $basePath . $dir;
@@ -24,7 +25,8 @@ if (!class_exists('themoreIconPicker')) {
 			    if (is_dir($svgDir)) {
 			        foreach (scandir($svgDir) as $file) {
 			            if (pathinfo($file, PATHINFO_EXTENSION) === 'svg') {
-			                $svgFiles['assets/contao-component-fontawesome-free/fontawesomefree/svgs/' . $dir . '/' . $file] = '<img src="assets/contao-component-fontawesome-free/fontawesomefree/svgs/' . $dir . '/' . $file . '" width="30px" height="30px">';
+							$className = str_replace(".svg", '', $file);
+			                $svgFiles['assets/contao-component-fontawesome-free/fontawesomefree/svgs/' . $dir . '/' . $file] = "<i class='fa-".$dir." fa-".$className."'></i>";
 			            }
 			        }
 			    }
