@@ -81,9 +81,7 @@ final class BackendTemplateImportController extends AbstractBackendController
             $placeholders
         );
     
-        $this->db
-            ->prepare($sql)
-            ->execute($values);
+        $this->db->executeStatement($sql, $values);
     
     
         // ========================================
@@ -160,7 +158,7 @@ final class BackendTemplateImportController extends AbstractBackendController
                     $this->generateUrl('contao_backend', [
                         'do' => 'article',
                         'table' => 'tl_content',
-                        'id' => 192,
+                        'id' => $articleID,
                     ])
                 );
                 
