@@ -36,7 +36,15 @@
 		
 		{% for gridEntry in gridTemplate %}
 			
-			{% set gridTemplateColumns = gridTemplateColumns ~ 'calc( ' ~ gridEntry ~ ' - ( var(--grid-gap)*var(--gridFaktor) / ' ~ amountOfElements ~ ' * '~ amountOfGaps ~' ) ) ' %}
+			{% if gridEntry == 'auto' %}
+			
+				{% set gridTemplateColumns = gridTemplateColumns ~ 'auto ' %}
+			
+			{% else %}
+				
+				{% set gridTemplateColumns = gridTemplateColumns ~ 'calc( ' ~ gridEntry ~ ' - ( var(--grid-gap)*var(--gridFaktor) / ' ~ amountOfElements ~ ' * '~ amountOfGaps ~' ) ) ' %}
+				
+			{% endif %}
 		
 		{% endfor %}
 	
