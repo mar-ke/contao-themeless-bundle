@@ -4,6 +4,8 @@
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Contao\CoreBundle\DataContainer\PaletteManipulator;
 
+use Marke\ThemelessBundle\Callback\CssClassHelperAssetsCallback;
+
 
 
 $GLOBALS['TL_DCA']['tl_content']['fields']['more_slider_settings'] = [
@@ -22,3 +24,8 @@ PaletteManipulator::create()
 
 	->applyToPalette('swiper', 'tl_content') 
 ;
+
+$GLOBALS['TL_DCA']['tl_content']['config']['onload_callback'][] = [
+	CssClassHelperAssetsCallback::class,
+	'onLoad',
+];

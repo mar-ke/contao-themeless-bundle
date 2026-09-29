@@ -1,0 +1,66 @@
+.css-class-helper {
+    margin: 1rem 0 1.5rem;
+    max-width: 58rem;
+}
+
+.css-class-helper__title {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+}
+
+.css-class-helper details {
+    margin: .35rem 0;
+}
+
+.css-class-helper summary {
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.css-class-helper__group {
+    margin: .6rem 0 .8rem 1.25rem;
+}
+
+.css-class-helper__group-title {
+    font-weight: 300!important;
+}
+
+.css-class-helper__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin:5px 0 10px 20px;
+}
+
+.css-class-helper__option {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: #f1f1f1;
+    color: #222;
+    cursor: pointer;
+    font: inherit;
+    line-height: 1.25;
+    padding: .22rem .8rem;
+}
+
+.css-class-helper__option:hover {
+    background: #dfdfdf;
+}
+
+.css-class-helper__option.is-active {
+    background: #00c853;
+    color: #fff;
+}
+
+.css-class-helper__option:focus-visible,
+.css-class-helper summary:focus-visible {
+    outline: 2px solid #1b75d0;
+    outline-offset: 2px;
+}
+
+.css-class-helper .css-class-helper__group {
+  margin-left: 20px;
+}
+
