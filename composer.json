@@ -9,10 +9,6 @@
             "homepage": "https://mar-ke.de"
         }
     ],
-    "require": {
-        "contao/conflicts": "@dev",
-        "contao/core-bundle": "^5.3"
-    },
     "autoload": {
         "psr-4": {
             "Marke\\ThemelessBundle\\": "src/"
