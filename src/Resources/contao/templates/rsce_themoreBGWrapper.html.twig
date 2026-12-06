@@ -28,7 +28,22 @@
 
 	{% if singleSRC is defined and size is defined %}
 		<div class="backgroundImage {% if bgImageClass is defined %} {{bgImageClass}} {% endif %}" {% if bgImageSettings is defined %} style="{{bgImageSettings}}" {% endif %}>
-			{{ contao_figure(singleSRC,size) }}
+
+			{% set renderImg = true %}
+			{% if size is iterable %}
+			
+				{% if size.2 != '' %}
+				
+					{{ insert_tag('figure::'~singleSRC~'?size='~size.2)|raw }}
+					{% set renderImg = false %}
+				
+				{% endif %}
+			{% endif %}
+			
+			{% if (renderImg) %}
+				{{ insert_tag('figure::'~singleSRC)|raw }}
+			{% endif %}
+
 		</div>
 	{% endif %}
 
